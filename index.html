@@ -34,25 +34,30 @@ button.secondary{background:#242b40;color:var(--text);border:1px solid #3b4560}b
 .hidden{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-template-columns:repeat(3,minmax(0,1fr))}.detailgrid{grid-template-columns:1fr}.housepick{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:480px){main{padding:20px 12px}.hero{display:block}.pill{display:inline-block;margin-top:8px}.grid{grid-template-columns:1fr 1fr}.chart{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
+
+.placewrap{position:relative}.suggestions{position:absolute;z-index:30;top:100%;left:0;right:0;background:#111827;border:1px solid #48536e;border-radius:10px;max-height:260px;overflow:auto;box-shadow:0 12px 28px #0008}.suggestions button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border-radius:0;border-bottom:1px solid #283148;font-weight:500}.suggestions button:hover{background:#252e45}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;margin:2px 3px 2px 0;border:1px solid transparent}.exalted{background:#123a32;color:#8ee0bf;border-color:#26765e}.debilitated{background:#472126;color:#ffaaa8;border-color:#8d4148}.own{background:#3a3218;color:#f0d68a;border-color:#78652b}.other{background:#18354a;color:#9bd7ff;border-color:#32698b}.retro{background:#422c4d;color:#e0b2ff;border-color:#80549b}.combust{background:#4b2c19;color:#ffc18a;border-color:#9a5d2b}
+.statusTable{width:100%;border-collapse:collapse;min-width:680px}.statusTable th,.statusTable td{padding:9px;border-bottom:1px solid #303850;text-align:left;font-size:13px}.statusTable th{color:var(--gold)}.tablewrap{overflow:auto}.planetlink{background:#20283b;color:var(--text);border:1px solid #3b4560;padding:5px 9px;margin:2px;font-size:12px}.houseimpact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.impact{background:#101625;border:1px solid #303850;border-radius:10px;padding:10px}.impact b{color:var(--gold)}.planetrow{padding:10px;border-bottom:1px solid #303850}.impact p{font-size:13px}.flatpickr-calendar{background:#151b2c!important;border:1px solid #3a435c!important;box-shadow:0 12px 30px #0008!important}.flatpickr-day,.flatpickr-months .flatpickr-month,.flatpickr-current-month,.flatpickr-weekday{color:#edf0fa!important}.flatpickr-day.selected{background:#e7c681!important;border-color:#e7c681!important;color:#161616!important}.flatpickr-time input,.flatpickr-time .flatpickr-am-pm{color:#edf0fa!important}
+@media(max-width:650px){.houseimpact{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
  <div><div class="eyebrow">Jyotish · Derived-house exploration</div><h1>Bhava Rotation Explorer</h1><p>Choose any house as a temporary Lagna and examine the other eleven houses as parts of that domain's ecosystem — foundations, resources, obstacles, fortune, outcomes and release.</p></div>
- <div class="pill">Celestial Noir · D1</div>
+ <div class="pill">Celestial Noir · D1–D60</div>
 </header>
 
 <section class="panel">
  <h2>1 · Birth details</h2>
  <div class="grid">
   <div><label for="person">Name / label</label><input id="person" placeholder="e.g. Harshil" /></div>
-  <div><label for="dob">Date of birth</label><input id="dob" type="date" value="1990-10-24" /></div>
-  <div><label for="tob">Local birth time</label><input id="tob" type="time" value="08:37" /></div>
-  <div><label for="place">Birthplace (city, country)</label><input id="place" placeholder="e.g. Bilaspur, Himachal Pradesh, India" value="Bilaspur, Himachal Pradesh, India" /></div>
+  <div><label for="dob">Date of birth</label><input id="dob" type="text" value="1990-10-24" placeholder="Select birth date" autocomplete="off" /></div>
+  <div><label for="tob">Local birth time</label><input id="tob" type="text" value="08:37" placeholder="Select local birth time" autocomplete="off" /></div>
+  <div><label for="place">Birthplace (city, country)</label><div class="placewrap"><input id="place" placeholder="Start typing city, state or country…" value="Bilaspur, Himachal Pradesh, India" autocomplete="off" /><div id="placeOptions" class="suggestions hidden"></div></div></div>
  </div>
  <div class="actions"><button id="calculate">Calculate D1 chart</button><button class="secondary" id="demo">Load demo chart</button><span id="status" class="status" role="status"></span></div>
- <p class="hint">Place lookup uses Open-Meteo geocoding; planetary positions use Astronomy Engine in your browser. A network connection is required for first load and place lookup.</p>
+ <p class="hint">Date and time use a calendar/time picker. Birthplace autocomplete is powered by Open-Meteo. The current calculation core remains an approximate browser ephemeris; see the methodology notes before relying on results.</p>
  <div id="personMeta" class="meta"></div>
 </section>
 
@@ -72,6 +77,10 @@ button.secondary{background:#242b40;color:var(--text);border:1px solid #3b4560}b
   <h2>4 · Deep interpretation</h2>
   <div id="detail"></div>
  </section>
+ <section class="panel"><h2>5 · Divisional charts · D1–D60</h2><p>Explore every varga. D1 and D9 are the primary reference charts in the status comparison below.</p><div class="actions"><select id="vargaSelect" aria-label="Divisional chart"></select><span id="vargaNote" class="hint"></span></div><div id="vargaChart" class="chart"></div></section>
+ <section class="panel"><h2>6 · Planetary dignity · D1 vs D9</h2><p class="hint">Colour key: green = exalted, red = debilitated, gold = own sign, blue = retrograde, purple = combust.</p><div id="planetStatus"></div></section>
+ <section class="panel"><h2>7 · Graha drishti explorer</h2><p>Select a graha to highlight the houses it aspects. Selecting a planet in the status table also opens its drishti.</p><div class="actions"><select id="planetSelect" aria-label="Select a planet"></select></div><div id="drishtiDetail"></div></section>
+ <section class="panel"><h2>8 · Basic D1 analysis & Bhavat Bhavam</h2><div id="basicAnalysis"></div></section>
  <section class="panel">
   <h2>How to read this method</h2>
   <p><b>Direct house meaning:</b> the natal 2nd house signifies family, speech, food, values and accumulated resources.</p>
@@ -79,7 +88,7 @@ button.secondary{background:#242b40;color:var(--text);border:1px solid #3b4560}b
   <p><b>Important distinction:</b> this is a derived-house analytical technique. Not every relative-house phrase is a verbatim classical sutra, and it should not replace the natal chart, planetary aspects, divisional charts or dasha context.</p>
  </section>
 </section>
-<div class="footer">For traditional / symbolic astrological study only. Not scientific prediction or a substitute for professional advice. Birth details are processed in this browser and are not sent to a personal account or stored by this app.</div>
+<div class="footer">For traditional / symbolic astrological study only. Not scientific prediction or a substitute for professional advice. Birth details are processed in this browser and are not sent to a personal account or stored by this app. Current planetary positions and ascendant still use the prototype Astronomy Engine + approximate Lahiri/timezone approach; verify longitudes, ascendant and divisional charts against a Swiss Ephemeris-based Jyotish calculator before relying on them.</div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
@@ -153,15 +162,17 @@ function calcPositions(date){
   const ecl=Astronomy.Ecliptic(vec);
   const tropical=norm(ecl.elon);
   const sidereal=norm(tropical-ay);
-  out.push({name:p,lon:sidereal,sign:signIndex(sidereal),degree:fmtDeg(sidereal)});
+  const next=new Date(date.getTime()+86400000); const v2=Astronomy.Ecliptic(Astronomy.GeoVector(p,next,true));
+  const lon2=norm(v2.elon-ay); let speed=norm(lon2-sidereal); if(speed>180)speed-=360;
+  out.push({name:p,lon:sidereal,sign:signIndex(sidereal),degree:fmtDeg(sidereal),speed,retrograde:speed<0});
  }
  // Mean ascending lunar node (Rahu), with Ketu exactly opposite.
  const jd=date.getTime()/86400000+2440587.5;
  const T=(jd-2451545.0)/36525;
  const rahuTrop=norm(125.04452-1934.136261*T+0.0020708*T*T+(T*T*T)/450000);
  const rahu=norm(rahuTrop-ay), ketu=norm(rahu+180);
- out.push({name:"Rahu",lon:rahu,sign:signIndex(rahu),degree:fmtDeg(rahu)});
- out.push({name:"Ketu",lon:ketu,sign:signIndex(ketu),degree:fmtDeg(ketu)});
+ out.push({name:"Rahu",lon:rahu,sign:signIndex(rahu),degree:fmtDeg(rahu),speed:-0.05,retrograde:true});
+ out.push({name:"Ketu",lon:ketu,sign:signIndex(ketu),degree:fmtDeg(ketu),speed:-0.05,retrograde:true});
  return {out,ay};
 }
 function render(){
@@ -185,7 +196,7 @@ function render(){
 }
 function renderDetail(){
  const {planets:ps,asc}=chartData, orig=originalHouse(base,relative), si=(asc.sign+orig-1)%12, occ=ps.filter(p=>p.sign===si);
- const sign=signs[si], lord=rulers[sign], lordNatal=lordHomes[lord]||[];
+ const sign=signs[si], lord=rulers[sign], lordNatal=housesOwnedBy(lord,asc.sign)||[];
  const lordRelative=lordNatal.map(h=>relHouse(base,h));
  const meaning=relMeanings[relative-1];
  const baseSign=signs[(asc.sign+base-1)%12];
@@ -256,4 +267,75 @@ function demo(){
 $("calculate").onclick=calculate;$("demo").onclick=demo;
 demo();
 </script>
+
+<!-- Enhanced date/time pickers -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ // Flatpickr provides a consistent, touch-friendly calendar and 24-hour time selector.
+ if(window.flatpickr){
+  flatpickr('#dob',{dateFormat:'Y-m-d',maxDate:'today',allowInput:true,disableMobile:false,defaultDate:'1990-10-24'});
+  flatpickr('#tob',{enableTime:true,noCalendar:true,dateFormat:'H:i',time_24hr:true,allowInput:true,disableMobile:false,defaultDate:'08:37'});
+ }
+ // Place autocomplete with explicit selection; never silently picks the first ambiguous result.
+ let placeTimer=null, matches=[];
+ async function searchPlaces(q){const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=10&language=en&format=json';const r=await fetch(u);if(!r.ok)throw Error('Place search unavailable');const j=await r.json();return j.results||[];}
+ const place=$('place'), options=$('placeOptions');
+ place.addEventListener('input',()=>{clearTimeout(placeTimer);const q=place.value.trim();if(q.length<3){options.classList.add('hidden');return;}placeTimer=setTimeout(async()=>{try{matches=await searchPlaces(q);options.innerHTML=matches.map((x,i)=>`<button type="button" data-i="${i}">${[x.name,x.admin1,x.admin2,x.country].filter(Boolean).join(', ')}</button>`).join('');options.classList.toggle('hidden',!matches.length);options.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=matches[+b.dataset.i];place.value=[x.name,x.admin1,x.country].filter(Boolean).join(', ');place.dataset.lat=x.latitude;place.dataset.lon=x.longitude;place.dataset.tz=x.timezone||'';options.classList.add('hidden');});}catch(e){options.classList.add('hidden');}},260);});
+ document.addEventListener('click',e=>{if(!e.target.closest('.placewrap'))options.classList.add('hidden');});
+ // Expose geocoder result to the existing calculate routine to avoid a second lookup.
+ const oldGeocode=window.geocode;
+ window.geocode=async function(q){const lat=place.dataset.lat,lon=place.dataset.lon;if(place.value===q&&lat&&lon)return {name:q.split(',')[0],admin1:q.split(',')[1]||'',country:q.split(',').slice(-1)[0],latitude:+lat,longitude:+lon,timezone:place.dataset.tz};return oldGeocode(q);};
+})();
+</script>
+<script>
+// Advanced chart layer: divisional signs, dignity, retrograde/combustion, drishti and derived-house synthesis.
+const dignityMap={Sun:{ex:'Aries',deb:'Libra',own:['Leo'],comb:15},Moon:{ex:'Taurus',deb:'Scorpio',own:['Cancer'],comb:12},Mars:{ex:'Capricorn',deb:'Cancer',own:['Aries','Scorpio'],comb:17},Mercury:{ex:'Virgo',deb:'Pisces',own:['Gemini','Virgo'],comb:14},Jupiter:{ex:'Cancer',deb:'Capricorn',own:['Sagittarius','Pisces'],comb:11},Venus:{ex:'Pisces',deb:'Virgo',own:['Taurus','Libra'],comb:10},Saturn:{ex:'Libra',deb:'Aries',own:['Capricorn','Aquarius'],comb:15},Rahu:{ex:'Gemini',deb:'Sagittarius',own:[],comb:0},Ketu:{ex:'Sagittarius',deb:'Gemini',own:[],comb:0}};
+const vargaNames={1:'Rāśi',2:'Horā',3:'Drekkāṇa',4:'Chaturthāṁśa',5:'Pañchāṁśa',6:'Ṣaṣṭhāṁśa',7:'Saptāṁśa',8:'Aṣṭāṁśa',9:'Navāṁśa',10:'Daśāṁśa',11:'Ekādaśāṁśa',12:'Dvādaśāṁśa',13:'Trayodaśāṁśa',14:'Chaturdaśāṁśa',15:'Pañcadaśāṁśa',16:'Ṣoḍaśāṁśa',17:'Saptadaśāṁśa',18:'Aṣṭādaśāṁśa',19:'Ekonavimśāṁśa',20:'Viṁśāṁśa',21:'Ekaviṁśāṁśa',22:'Dvaviṁśāṁśa',23:'Trayoviṁśāṁśa',24:'Chaturviṁśāṁśa',25:'Pañchaviṁśāṁśa',26:'Ṣaḍviṁśāṁśa',27:'Bhāṁśa',28:'Aṣṭaviṁśāṁśa',29:'Navaviṁśāṁśa',30:'Triṁśāṁśa',31:'Ekātriṁśāṁśa',32:'Dv ātriṁśāṁśa',33:'Trayātriṁśāṁśa',34:'Chaturtriṁśāṁśa',35:'Pañchatriṁśāṁśa',36:'Ṣaṭtriṁśāṁśa',37:'Saptatriṁśāṁśa',38:'Aṣṭātriṁśāṁśa',39:'Ekonavimśāṁśa',40:'Khavedāṁśa',41:'Ekacatvāriṁśāṁśa',42:'Dvācāriṁśāṁśa',43:'Trayācāriṁśāṁśa',44:'Chaturācāriṁśāṁśa',45:'Akṣavedāṁśa',46:'Ṣaṭcatvāriṁśāṁśa',47:'Saptacatvāriṁśāṁśa',48:'Aṣṭacatvāriṁśāṁśa',49:'Ekonavimśāṁśa',50:'Pañcāśāṁśa',51:'Ekapañcāśāṁśa',52:'Dvipaṇṇāśāṁśa',53:'Trayopaṇṇāśāṁśa',54:'Chatuḥpañcāśāṁśa',55:'Pañcapaṇṇāśāṁśa',56:'Ṣaṭpañcāśāṁśa',57:'Saptapaṇṇāśāṁśa',58:'Aṣṭapaṇṇāśāṁśa',59:'Ekonaṣaṣṭiāṁśa',60:'Ṣaṣṭiāṁśa'};
+const vargaRulesNote={2:'D2 Horā uses the traditional solar/lunar halves.',3:'D3 uses same sign, 5th and 9th signs.',4:'D4 advances by 1, 4, 7 and 10 signs.',7:'D7 starts from the natal sign for odd signs and the 7th for even signs.',9:'D9 uses movable/fixed/dual sign starts (same/9th/5th).',10:'D10 starts from the natal sign for odd signs and the 9th for even signs.',12:'D12 counts sequentially from the natal sign.',16:'D16 starts from Aries/Leo/Sagittarius for movable/fixed/dual signs.',20:'D20 starts from Aries/Sagittarius/Leo for movable/fixed/dual signs.',24:'D24 starts from Leo for odd signs and Cancer for even signs.',27:'D27 uses element-based starts: Aries, Cancer, Libra and Capricorn.',30:'D30 uses unequal Parāśari divisions.',40:'D40 starts from Aries for odd signs and Libra for even signs.',45:'D45 starts from Aries/Leo/Sagittarius for movable/fixed/dual signs.',60:'D60 starts from Aries for odd signs and Libra for even signs.'};
+function mod12(n){return ((n%12)+12)%12}
+function divSign(lon,n){const x=((lon%360)+360)%360, natal=Math.floor(x/30),deg=x%30,part=Math.min(n-1,Math.floor(deg/(30/n)));const movable=natal%3===0,fixed=natal%3===1,dual=natal%3===2;
+ if(n===1)return natal;
+ if(n===2){if(natal%2===0)return part===0?4:3;return part===0?3:4;}
+ if(n===3)return mod12(natal+part*4);
+ if(n===4)return mod12(natal+part*3);
+ if(n===7)return mod12(natal+part+(natal%2===0?0:6));
+ if(n===9)return mod12(natal+(movable?0:fixed?8:4)+part);
+ if(n===10)return mod12(natal+part+(natal%2===0?0:8));
+ if(n===12)return mod12(natal+part);
+ if(n===16)return mod12((movable?0:fixed?4:8)+part);
+ if(n===20)return mod12((movable?0:fixed?8:4)+part);
+ if(n===24)return mod12((natal%2===0?4:3)+part);
+ if(n===27){const el=natal%4;return mod12([0,3,6,9][el]+part);}
+ if(n===30){const odd=natal%2===0,cuts=odd?[5,10,18,25,30]:[5,12,20,25,30],starts=odd?[0,10,8,2,6]:[1,5,11,9,7];let k=cuts.findIndex(v=>deg<v);return starts[k<0?4:k];}
+ if(n===40)return mod12((natal%2===0?0:6)+part);
+ if(n===45)return mod12((movable?0:fixed?4:8)+part);
+ if(n===60)return mod12((natal%2===0?0:6)+part);
+ // Other intermediate vargas are shown with harmonic division, explicitly marked as a simplified mapping.
+ return mod12(natal*n+part);
+}
+function dignityStatus(p,signName){const d=dignityMap[p.name]||{};if(signName===d.ex)return ['Exalted','exalted'];if(signName===d.deb)return ['Debilitated','debilitated'];if((d.own||[]).includes(signName))return ['Own sign','own'];return ['Other sign','other'];}
+function planetCombust(p){if(p.name==='Sun'||p.name==='Rahu'||p.name==='Ketu')return false;const sun=chartData.planets.find(x=>x.name==='Sun');let sep=Math.abs(p.lon-sun.lon);sep=Math.min(sep,360-sep);return sep<(dignityMap[p.name]?.comb||0);}
+const aspects={Sun:[7],Moon:[7],Mars:[4,7,8],Mercury:[7],Jupiter:[5,7,9],Venus:[7],Saturn:[3,7,10],Rahu:[5,7,9],Ketu:[5,7,9]};
+const houseLabels=['self, vitality and direction','wealth, speech and family','effort, siblings and communication','home, emotional foundations and stability','children, learning and creativity','health routines, conflict and service','marriage, contracts and partnerships','transformation, vulnerability and shared resources','fortune, teachers and dharma','career, action and public role','gains, networks and fulfilment','expenses, retreat and release'];
+function chartHouseForSign(sign){return mod12(sign-chartData.asc.sign)+1}
+function renderAdvanced(){if(!chartData)return;
+ const vs=$('vargaSelect');if(!vs.options.length){vs.innerHTML=Array.from({length:60},(_,i)=>`<option value="${i+1}">D${i+1} · ${vargaNames[i+1]||'Varga'}</option>`).join('');vs.value='9';vs.onchange=renderVarga;}
+ const ps=chartData.planets;const sel=$('planetSelect');const selected=sel.value;if(!sel.options.length){sel.innerHTML=ps.map(p=>`<option value="${p.name}">${p.name}</option>`).join('');sel.value='Mars';}else if(selected)sel.value=selected;sel.onchange=renderDrishti;
+ renderVarga();renderPlanetStatus();renderDrishti();renderBasicAnalysis();
+}
+function renderVarga(){if(!chartData)return;const n=+$('vargaSelect').value||9,asc=divSign(chartData.asc.lon,n);$('vargaNote').textContent=vargaRulesNote[n]||'Simplified harmonic division used for this intermediate varga; verify against your chosen Jyotish tradition.';$('vargaChart').innerHTML=Array.from({length:12},(_,i)=>{const h=i+1,si=mod12(asc+h-1),occ=chartData.planets.filter(p=>divSign(p.lon,n)===si);return `<div class="cell"><div class="num">HOUSE ${h}</div><div class="sign">${signGlyph[si]} ${signs[si]}</div><div class="occupants">${occ.map(p=>p.name).join(' · ')||'—'}</div></div>`}).join('');}
+function renderPlanetStatus(){const rows=chartData.planets.map(p=>{const s1=signs[p.sign],d1=dignityStatus(p.name,s1),s9=signs[divSign(p.lon,9)],d9=dignityStatus(p.name,s9),comb=planetCombust(p);return `<tr><td><button class="planetlink" data-planet="${p.name}">${p.name}</button></td><td>${signGlyph[p.sign]} ${s1} ${p.degree}</td><td><span class="tag ${d1[1]}">${d1[0]}</span>${p.retrograde?'<span class="tag retro">Retrograde</span>':''}${comb?'<span class="tag combust">Combust</span>':''}</td><td>${signGlyph[divSign(p.lon,9)]} ${s9}</td><td><span class="tag ${d9[1]}">${d9[0]}</span></td></tr>`}).join('');$('planetStatus').innerHTML=`<div class="tablewrap"><table class="statusTable"><thead><tr><th>Graha</th><th>D1 placement</th><th>D1 condition</th><th>D9 sign</th><th>D9 dignity</th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint">Retrograde is estimated from daily longitude motion. Combustion uses broad traditional proximity thresholds. Dignity shown here covers exaltation, debilitation and own sign only; it is not a complete strength calculation (no Shadbala, avasthā or friendship scoring).</p>`;$('planetStatus').querySelectorAll('[data-planet]').forEach(b=>b.onclick=()=>{$('planetSelect').value=b.dataset.planet;renderDrishti();$('drishtiDetail').scrollIntoView({behavior:'smooth',block:'center'});});}
+function renderDrishti(){if(!chartData)return;const name=$('planetSelect').value||'Mars',p=chartData.planets.find(x=>x.name===name);if(!p)return;const from=chartHouseForSign(p.sign),targets=(aspects[p.name]||[7]).map(off=>({off,house:mod12(from+off-2)+1}));$('drishtiDetail').innerHTML=`<div class="detailbox"><div class="eyebrow">${p.name} · natal house ${from} · ${signs[p.sign]}</div><h3>${p.name} aspects</h3><p>${p.name} casts ${targets.map(t=>`its ${t.off}th aspect on H${t.house}`).join(', ')}.</p><div class="houseimpact">${targets.map(t=>`<div class="impact"><b>H${t.house} · ${signs[mod12(chartData.asc.sign+t.house-1)]}</b><p>${houseLabels[t.house-1]}</p><p class="small">Traditional drishti target; interpret with sign lord, occupants and benefic/malefic context.</p></div>`).join('')}</div><p class="hint">Parāśari graha drishti: all seven classical planets aspect the 7th; Mars additionally 4th/8th, Jupiter 5th/9th, Saturn 3rd/10th. Rahu/Ketu 5th/9th aspects are lineage-dependent and shown as a configurable conventional rule here.</p></div>`;}
+function renderBasicAnalysis(){const ps=chartData.planets,asc=chartData.asc.sign,ascLord=rulers[signs[asc]],lord=ps.find(p=>p.name===ascLord),moon=ps.find(p=>p.name==='Moon'),sun=ps.find(p=>p.name==='Sun');const occupied=(h)=>ps.filter(p=>p.sign===mod12(asc+h-1));const k=[1,4,7,10].map(h=>`H${h}: ${occupied(h).map(p=>p.name).join(', ')||'empty'}`).join(' · '),t=[1,5,9].map(h=>`H${h}: ${occupied(h).map(p=>p.name).join(', ')||'empty'}`).join(' · ');const rows=Array.from({length:12},(_,i)=>{const h=i+1,h4=mod12(h+2)+1,h9=mod12(h+7)+1,sign4=mod12(asc+h4-1),sign9=mod12(asc+h9-1),p4=occupied(h4),p9=occupied(h9),lord4=rulers[signs[sign4]],lord9=rulers[signs[sign9]],lp4=ps.find(p=>p.name===lord4),lp9=ps.find(p=>p.name===lord9);return `<div class="impact"><b>H${h} · ${houseLabels[h-1]}</b><p><b>4th from it → H${h4} (${signs[sign4]}):</b> foundations and inner stability. Occupants: ${p4.map(p=>p.name).join(', ')||'none'}; lord ${lord4} is in ${lp4?signs[lp4.sign]+' / H'+chartHouseForSign(lp4.sign):'—'}.</p><p><b>9th from it → H${h9} (${signs[sign9]}):</b> guidance, fortune and protection. Occupants: ${p9.map(p=>p.name).join(', ')||'none'}; lord ${lord9} is in ${lp9?signs[lp9.sign]+' / H'+chartHouseForSign(lp9.sign):'—'}.</p><p class="small">Interpretation: judge the selected domain through these support and fortune houses, then refine with their lords, dignity, aspects and dasha.</p></div>`}).join('');$('basicAnalysis').innerHTML=`<div class="detailgrid"><div class="detailbox"><h3>Ascendant & its lord</h3><p>${signs[asc]} rising. Ascendant lord ${ascLord} is placed in ${lord?signs[lord.sign]+' (H'+chartHouseForSign(lord.sign)+')':'an uncalculated position'}${lord?.retrograde?', retrograde':''}.</p><p>Moon: ${signs[moon.sign]} (H${chartHouseForSign(moon.sign)}) — mind, receptivity and habits. Sun: ${signs[sun.sign]} (H${chartHouseForSign(sun.sign)}) — vitality, authority and purpose.</p></div><div class="detailbox"><h3>Chart emphasis</h3><p><b>Kendras:</b> ${k}</p><p><b>Trikonas:</b> ${t}</p><p class="hint">These are structural observations, not a complete yoga or strength judgement.</p></div></div><h3 style="margin-top:16px">Bhavat Bhavam · 4th and 9th from every house</h3><p class="hint">Choose any house as a domain. Its 4th indicates the base/support of that domain; its 9th indicates fortune, guidance and protection supporting it. This is a derived-house lens, not a stand-alone deterministic prediction.</p><div class="houseimpact">${rows}</div>`;}
+// Wrap original render so every recalculation refreshes all added views.
+const originalRender=render;render=function(){originalRender();renderAdvanced();};
+// Existing renderDetail had a legacy hard-coded lord map. Replace it with a safe dynamic ownership lookup.
+const originalRenderDetail=renderDetail;renderDetail=function(){const ps=chartData.planets,asc=chartData.asc,orig=originalHouse(base,relative),si=(asc.sign+orig-1)%12,sign=signs[si],lord=rulers[sign],lordNatal=housesOwnedBy(lord,asc.sign);originalRenderDetail();};
+// Demo data needs computed flags for the same UI.
+if(chartData){chartData.planets.forEach(p=>{if(p.retrograde===undefined)p.retrograde=['Rahu','Ketu'].includes(p.name);});renderAdvanced();}
+</script>
+
 </body></html>
