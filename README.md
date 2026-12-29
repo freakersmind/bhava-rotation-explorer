@@ -1,26 +1,54 @@
-# Bhava Rotation Explorer — V2 enhanced prototype
+# Kundali Report Explorer (V3)
 
-Replace the files in the root of your existing GitHub repository `freakersmind/bhava-rotation-explorer` with these files. GitHub Pages will redeploy at the same URL: https://freakersmind.github.io/bhava-rotation-explorer/
+A static, browser-based Vedic astrology exploration app for GitHub Pages. It extends the original Bhava Rotation Explorer with a rule-based, evidence-visible birth-chart report.
 
-## Added
-- Calendar date picker and 24-hour time picker (Flatpickr; touch-friendly).
-- Birthplace autocomplete with selectable Open-Meteo geocoding results.
-- D1–D60 divisional chart selector.
-- D1/D9 dignity comparison with colour-coded exalted, debilitated, own-sign, retrograde and combustion indicators.
-- Clickable graha selector and Parāśari drishti house-target explorer.
-- Basic D1 structural overview and Bhavat Bhavam 4th/9th derived-house framework for all twelve houses.
-- Fixed dynamic whole-sign house-lord mapping for any ascendant (the previous code referenced a hard-coded `lordHomes` variable that could break the rotated-house detail view).
+## Included in this release
 
-## Important calculation caveat
-This is an expanded educational prototype, not a validated precision Jyotish engine. Planet positions still use Astronomy Engine with an approximate Lahiri ayanāṁśa; the ascendant is calculated with a simplified formula; timezone lookup uses a third-party coordinate service with an approximate fallback. The D2/D3/D4/D7/D9/D10/D12/D16/D20/D24/D27/D30/D40/D45/D60 routines use explicit traditional-style mappings; intermediate vargas without an agreed universal mapping are shown using a simplified harmonic mapping and are labelled as such. Combustion uses broad proximity thresholds. Rahu/Ketu aspects and dignity conventions differ between Jyotish lineages. There is no Shadbala, full avasthā, planetary friendship, exact bhava-cusp system, dasha, yoga scoring or validated D1–D60 ephemeris.
+- Birth date and 24-hour time pickers.
+- Birthplace autocomplete via Open-Meteo geocoding.
+- D1 chart, whole-sign house mapping and Bhava Rotation Explorer.
+- D1–D60 divisional-chart selector.
+- D1/D9 planetary dignity comparison (exalted, debilitated, own sign), estimated retrograde and approximate combustion indicators.
+- Visual Graha Drishti Explorer with aspect-target houses.
+- Bhavat Bhavam panel showing the 4th and 9th from every natal house.
+- New Kundali report topics:
+  - Overview and chart structure
+  - Personality and temperament
+  - Career and vocation
+  - Wealth and financial patterns
+  - Marriage and relationships
+  - Health and vitality (symbolic Jyotish screening only; not medical advice)
+  - Education, intelligence and children
+  - Home, mother and property
+  - Spirituality, foreign connections and release
+  - Yoga screening: Gajakesari, Budha-Aditya, Guru-Chandala, Kuja/Manglik, Dhana sambandha, Viparita Raja Yoga and Kendra-Trikona Raja Yoga screening
+  - Vimshottari Mahadasha timeline and Antardasha sequence for the current Mahadasha
+- Evidence shown alongside interpretations: houses, occupants, lords, placements, dignity and aspects used by each section.
+- Client-side operation; birth details are not submitted to a personal account or backend. Place text is sent to Open-Meteo for geocoding when the user searches.
 
-For high-confidence work, the next engineering step is replacing the calculation core with a tested Swiss Ephemeris WASM build and comparing reference charts (including known birth charts) before treating the output as authoritative. The Swiss Ephemeris JS browser package documents browser-side WASM calculations and sidereal modes: https://github.com/swisseph-js/swisseph/blob/main/docs/getting-started.md
+## Deploy to GitHub Pages
 
-## Deployment
-1. Download/extract this ZIP.
-2. Open your existing GitHub repository `https://github.com/freakersmind/bhava-rotation-explorer`.
-3. Upload/replace `index.html`, `README.md`, and `.nojekyll` in the repository root.
-4. Commit to `main`; GitHub Pages will publish to the same URL.
+1. Extract the ZIP.
+2. Copy the contents of `bhava-rotation-explorer/` into the root of the existing repository.
+3. Replace the existing `index.html`, `README.md` and `.nojekyll`.
+4. Commit to the branch configured for GitHub Pages (for the original project, `main`).
+5. Wait for Pages to redeploy. The existing repository URL remains the same.
 
-## Privacy
-No account backend is used. Birth details stay in the browser; birthplace lookup sends the typed location query to Open-Meteo. Flatpickr and Astronomy Engine are loaded from jsDelivr.
+## Important calculation and interpretation limitations
+
+This is a **prototype / first report release**, not a precision-grade Jyotish calculation service and not a clone of AstroSage's calculation backend.
+
+- Planetary positions use Astronomy Engine with a simplified Lahiri ayanamsa approximation. The ascendant and timezone conversion are also approximate. This is not Swiss Ephemeris.
+- Birth-time errors and timezone/DST errors can change the ascendant, house placements, divisional charts and dasha dates.
+- D1 uses whole-sign houses. No alternate bhava-cusp system is implemented.
+- D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60 have explicit mapping routines in the prototype. Many other D1–D60 intermediate charts use simplified harmonic mappings. All vargas should be cross-checked against a trusted Jyotish reference before interpretation.
+- Retrograde is estimated from daily longitude motion. Combustion uses broad thresholds.
+- Yoga detection is deliberately labelled screening. It does not yet implement every classical condition, cancellation, exact degree rule, functional benefic/malefic nuance or lineage variation.
+- Vimshottari Mahadasha and Antardasha dates are derived from the approximate Moon longitude and nominal 365.2425-day years. Pratyantardasha, Yogini Dasha, transit integration and event-level timing are not included.
+- Shadbala, Bhava Bala, Ashtakavarga, Ishta/Kashta Phala, full Avastha systems, planetary war, detailed friendship scoring and verified strength calculations are not implemented.
+- Health content is traditional symbolic interpretation only. It must never be used to diagnose, treat or delay medical care.
+- Astrology is a traditional interpretive system, not scientifically established prediction. The app should be treated as a learning and exploration tool.
+
+## Recommended next engineering milestone
+
+Replace the approximate calculation core with a bundled and validated Swiss Ephemeris WASM implementation, including a clearly selected sidereal mode, exact timezone handling, ascendant/house calculations and reference-chart regression tests. Then validate all vargas, dasha balance and yoga rules against known test charts before expanding prediction depth.
