@@ -52,3 +52,12 @@ This is a **prototype / first report release**, not a precision-grade Jyotish ca
 ## Recommended next engineering milestone
 
 Replace the approximate calculation core with a bundled and validated Swiss Ephemeris WASM implementation, including a clearly selected sidereal mode, exact timezone handling, ascendant/house calculations and reference-chart regression tests. Then validate all vargas, dasha balance and yoga rules against known test charts before expanding prediction depth.
+
+
+## V4 interface update
+- Reworked the Graha Drishti Explorer into a North Indian-style 12-house D1 chart.
+- Hovering a graha previews its Parāśari aspect paths; clicking pins the selection and opens expandable aspect-by-aspect interpretation.
+- Each aspect panel shows the target house, sign, occupants, house lord, dignity/placement and conditional interpretation.
+- Native date/time inputs replace Flatpickr; visible ±5 minute and ±1 hour controls make time adjustment explicit.
+- Secondary technical sections are grouped into expandable panels to reduce initial clutter.
+- Aspect paths are whole-sign/sign-based, not degree-exact aspect strength. Rahu/Ketu aspect convention is explicitly labelled lineage-dependent.
