@@ -1,4 +1,4 @@
-# Kundali Report Explorer (V3)
+# Kundali Report Explorer (V5 · Life-reading update)
 
 A static, browser-based Vedic astrology exploration app for GitHub Pages. It extends the original Bhava Rotation Explorer with a rule-based, evidence-visible birth-chart report.
 
@@ -61,3 +61,11 @@ Replace the approximate calculation core with a bundled and validated Swiss Ephe
 - Native date/time inputs replace Flatpickr; visible ±5 minute and ±1 hour controls make time adjustment explicit.
 - Secondary technical sections are grouped into expandable panels to reduce initial clutter.
 - Aspect paths are whole-sign/sign-based, not degree-exact aspect strength. Rahu/Ketu aspect convention is explicitly labelled lineage-dependent.
+
+
+## V5 life-reading update
+- Life-area tabs now lead with a plain-language interpretive reading instead of only listing houses, lords and placements.
+- Career, wealth, relationships, health, education, property, personality and spirituality sections include relatable everyday manifestations and practical blind spots.
+- Each life-area reading links its narrative back to the relevant house lords, so the user can inspect the astrological basis.
+- Graha Drishti aspect cards now include a “How you may recognise it” section translating the aspect into possible everyday experiences for the receiving house.
+- Predictions remain conditional interpretations, not guaranteed events. Reliable event timing still requires validated planetary calculations, dasha and transit cross-checks.
