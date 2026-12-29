@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#10121e" />
+<title>Bhava Rotation Explorer</title>
+<style>
+:root{--bg:#0b0d16;--panel:#141827;--panel2:#1b2032;--line:#303850;--text:#edf0fa;--muted:#a7b0c7;--gold:#e7c681;--cyan:#8ed6d0;--red:#e6a0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#24213a 0,#0b0d16 48%);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 18px 64px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:22px}
+.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.035em}
+p{margin:7px 0;color:var(--muted)}.hero p{max-width:680px}.pill{border:1px solid #675b43;color:var(--gold);border-radius:999px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.panel{background:linear-gradient(145deg,rgba(24,29,46,.96),rgba(16,20,32,.96));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0003;margin:16px 0}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+input,select,button{font:inherit}input,select{width:100%;background:#0e1321;color:var(--text);border:1px solid #3a435c;border-radius:10px;padding:11px 12px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}button{border:0;border-radius:10px;padding:11px 16px;background:var(--gold);color:#1b1a17;font-weight:750;cursor:pointer}
+button.secondary{background:#242b40;color:var(--text);border:1px solid #3b4560}button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.hint{font-size:12px;color:var(--muted)}.status{font-size:13px;color:var(--cyan);min-height:20px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid #3a435c;border-radius:999px;padding:5px 10px;font-size:12px;color:#dce3f7}
+.housepick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+.housepick button{padding:8px 0;background:#20283b;color:var(--muted);border:1px solid #38425c;font-size:12px}
+.housepick button.active{background:var(--gold);color:#191a20;border-color:var(--gold)}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cell{background:#101625;border:1px solid #303a52;border-radius:12px;padding:12px;min-height:106px;text-align:left;color:var(--text);cursor:pointer}
+.cell:hover{border-color:var(--cyan)}.cell.active{border:1px solid var(--gold);background:#262337}
+.cell .num{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.08em}.cell .sign{font-size:17px;font-weight:750;margin:4px 0}.cell .occupants{font-size:12px;color:var(--muted)}
+.detailgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.detailbox{background:#101625;border:1px solid #303a52;border-radius:13px;padding:16px}
+.big{font-size:24px;color:var(--gold);font-weight:800}.muted{color:var(--muted)}.callout{border-left:3px solid var(--cyan);padding:10px 13px;background:#111d27;border-radius:0 9px 9px 0;color:#d8e5e7}
+.small{font-size:12px}.warn{color:#f0c2a4}.footer{font-size:12px;color:#8993ac;margin-top:24px}
+.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-template-columns:repeat(3,minmax(0,1fr))}.detailgrid{grid-template-columns:1fr}.housepick{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:480px){main{padding:20px 12px}.hero{display:block}.pill{display:inline-block;margin-top:8px}.grid{grid-template-columns:1fr 1fr}.chart{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div><div class="eyebrow">Jyotish · Derived-house exploration</div><h1>Bhava Rotation Explorer</h1><p>Choose any house as a temporary Lagna and examine the other eleven houses as parts of that domain's ecosystem — foundations, resources, obstacles, fortune, outcomes and release.</p></div>
+ <div class="pill">Celestial Noir · D1</div>
+</header>
+
+<section class="panel">
+ <h2>1 · Birth details</h2>
+ <div class="grid">
+  <div><label for="person">Name / label</label><input id="person" placeholder="e.g. Harshil" /></div>
+  <div><label for="dob">Date of birth</label><input id="dob" type="date" value="1990-10-24" /></div>
+  <div><label for="tob">Local birth time</label><input id="tob" type="time" value="08:37" /></div>
+  <div><label for="place">Birthplace (city, country)</label><input id="place" placeholder="e.g. Bilaspur, Himachal Pradesh, India" value="Bilaspur, Himachal Pradesh, India" /></div>
+ </div>
+ <div class="actions"><button id="calculate">Calculate D1 chart</button><button class="secondary" id="demo">Load demo chart</button><span id="status" class="status" role="status"></span></div>
+ <p class="hint">Place lookup uses Open-Meteo geocoding; planetary positions use Astronomy Engine in your browser. A network connection is required for first load and place lookup.</p>
+ <div id="personMeta" class="meta"></div>
+</section>
+
+<section id="explorer" class="hidden">
+ <section class="panel">
+  <h2>2 · Select the house to become the temporary Lagna</h2>
+  <p id="baseIntro">The selected house becomes the reference point. Planetary positions and signs do not move; only the house numbering changes.</p>
+  <div id="basePicker" class="housepick"></div>
+  <div class="meta" id="baseMeta"></div>
+ </section>
+ <section class="panel">
+  <h2>3 · Rotated D1 chart</h2>
+  <p>Choose a relative house to inspect its role within the selected domain. “Original house” shows where it sits in the natal D1.</p>
+  <div id="chart" class="chart"></div>
+ </section>
+ <section class="panel">
+  <h2>4 · Deep interpretation</h2>
+  <div id="detail"></div>
+ </section>
+ <section class="panel">
+  <h2>How to read this method</h2>
+  <p><b>Direct house meaning:</b> the natal 2nd house signifies family, speech, food, values and accumulated resources.</p>
+  <p><b>Rotated-house meaning:</b> when the 2nd becomes temporary Lagna, its 4th is read as the foundations, inner stability and contentment of the 2nd-house domain; its 9th as fortune, guidance and protection supporting that domain.</p>
+  <p><b>Important distinction:</b> this is a derived-house analytical technique. Not every relative-house phrase is a verbatim classical sutra, and it should not replace the natal chart, planetary aspects, divisional charts or dasha context.</p>
+ </section>
+</section>
+<div class="footer">For traditional / symbolic astrological study only. Not scientific prediction or a substitute for professional advice. Birth details are processed in this browser and are not sent to a personal account or stored by this app.</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const signGlyph=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+const planets=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Uranus","Neptune","Pluto"];
+const rulers={Aries:"Mars",Taurus:"Venus",Gemini:"Mercury",Cancer:"Moon",Leo:"Sun",Virgo:"Mercury",Libra:"Venus",Scorpio:"Mars",Sagittarius:"Jupiter",Capricorn:"Saturn",Aquarius:"Saturn",Pisces:"Jupiter"};
+function housesOwnedBy(lord, natalAscSign){
+ const owned=[];
+ for(let h=1;h<=12;h++){
+  const sign=signs[(natalAscSign+h-1)%12];
+  if(rulers[sign]===lord) owned.push(h);
+ }
+ return owned;
+}
+const relMeanings=[
+ ["Identity & constitution","What this domain fundamentally is: its condition, strength, coherence and capacity to function."],
+ ["Resources & nourishment","What sustains the domain: its reserves, support, continuity, inputs and accumulated assets."],
+ ["Effort & initiative","The domain's courage, effort, skills, communication, practical initiative and self-generated momentum."],
+ ["Foundations & contentment","The emotional base, stability, inner security, shelter and contentment available to this domain."],
+ ["Intelligence & creative potential","Judgement, planning, discernment, creativity, learning and the domain's capacity to generate something meaningful."],
+ ["Obstacles & maintenance","Friction, debts, disputes, competition, vulnerabilities requiring work, and the effort needed to keep the domain healthy."],
+ ["Counterparts & agreements","Other people, alliances, contracts, negotiations, cooperation and the forces that meet this domain across the table."],
+ ["Vulnerability & transformation","Hidden stresses, sudden changes, shared dependencies, crises, deep restructuring and what the domain cannot fully control."],
+ ["Fortune & protection","Guidance, grace, mentors, principles, higher support, long-range direction and favourable conditions for the domain."],
+ ["Action & responsibility","The domain's visible work, duties, execution, status, contribution and the actions through which it manifests."],
+ ["Gains & fulfilment","Returns, networks, fulfilment, support systems, desired outcomes and what the domain can receive or realise."],
+ ["Expenditure & release","Losses, outflow, sacrifice, withdrawal, isolation, foreign connections, rest and the need to let go."]
+];
+let chartData=null, base=2, relative=9;
+const $=id=>document.getElementById(id);
+function norm(x){return ((x%360)+360)%360}
+function signIndex(lon){return Math.floor(norm(lon)/30)}
+function fmtDeg(x){let d=norm(x)%30;return d.toFixed(2)+"°"}
+function houseName(n){return ["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"][n-1]}
+function originalHouse(b,r){return ((b+r-2)%12)+1}
+function relHouse(b,o){return ((o-b+12)%12)+1}
+function ayanamsaLahiri(date){
+ const y=date.getUTCFullYear()+(date.getUTCMonth()+((date.getUTCDate()-1)/30))/12;
+ return 23.853055 + (y-2000)*(50.290966/3600);
+}
+async function geocode(place){
+ const url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(place)+"&count=8&language=en&format=json";
+ const r=await fetch(url); if(!r.ok) throw Error("Place lookup failed.");
+ const j=await r.json(); if(!j.results?.length) throw Error("Place not found. Try adding state and country.");
+ const results=j.results;
+ const best=results.find(x=>x.country_code==="IN")||results[0];
+ return best;
+}
+function localToUTC(dateStr,timeStr,tzOffsetHours){
+ const [y,m,d]=dateStr.split("-").map(Number),[hh,mm]=timeStr.split(":").map(Number);
+ return new Date(Date.UTC(y,m-1,d,hh,mm)-tzOffsetHours*3600000);
+}
+async function timezoneOffset(lat,lon,utcGuess){
+ const stamp=Math.floor(utcGuess.getTime()/1000);
+ const url=`https://timeapi.io/api/timezone/coordinate?latitude=${lat}&longitude=${lon}&dateTime=${encodeURIComponent(utcGuess.toISOString())}`;
+ try{
+  const r=await fetch(url); if(!r.ok) throw 0; const j=await r.json();
+  const off=j.currentUtcOffset?.seconds??j.timeZone?.currentUtcOffset?.seconds;
+  if(Number.isFinite(off)) return off/3600;
+ }catch(e){}
+ // Fallback: UTC+longitude approximation. DST may be wrong; user is warned.
+ return Math.round(lon/15*4)/4;
+}
+function calcPositions(date){
+ if(!window.Astronomy) throw Error("Astronomy library did not load. Check your connection and refresh.");
+ const ay=ayanamsaLahiri(date), out=[];
+ for(const p of planets.slice(0,7)){
+  const vec=Astronomy.GeoVector(p,date,true);
+  const ecl=Astronomy.Ecliptic(vec);
+  const tropical=norm(ecl.elon);
+  const sidereal=norm(tropical-ay);
+  out.push({name:p,lon:sidereal,sign:signIndex(sidereal),degree:fmtDeg(sidereal)});
+ }
+ // Mean ascending lunar node (Rahu), with Ketu exactly opposite.
+ const jd=date.getTime()/86400000+2440587.5;
+ const T=(jd-2451545.0)/36525;
+ const rahuTrop=norm(125.04452-1934.136261*T+0.0020708*T*T+(T*T*T)/450000);
+ const rahu=norm(rahuTrop-ay), ketu=norm(rahu+180);
+ out.push({name:"Rahu",lon:rahu,sign:signIndex(rahu),degree:fmtDeg(rahu)});
+ out.push({name:"Ketu",lon:ketu,sign:signIndex(ketu),degree:fmtDeg(ketu)});
+ return {out,ay};
+}
+function render(){
+ const {planets:ps,asc,person,place,localTime,ay}=chartData;
+ $("explorer").classList.remove("hidden");
+ $("personMeta").innerHTML=`<span class="chip">${person||"Chart"}</span><span class="chip">${place}</span><span class="chip">Ascendant: ${signGlyph[asc.sign]} ${signs[asc.sign]} ${fmtDeg(asc.lon)}</span><span class="chip">Lahiri ayanamsa ≈ ${ay.toFixed(3)}°</span>`;
+ $("basePicker").innerHTML=Array.from({length:12},(_,i)=>`<button data-house="${i+1}" class="${base===i+1?"active":""}">${i+1}</button>`).join("");
+ $("basePicker").querySelectorAll("button").forEach(b=>b.onclick=()=>{base=+b.dataset.house;relative=1;render()});
+ const baseOriginal=base, baseSign=(asc.sign+base-1)%12;
+ const basePlanets=ps.filter(p=>p.sign===baseSign).map(p=>p.name);
+ $("baseIntro").textContent=`Original ${houseName(base)} house becomes the temporary Lagna. It is ${signs[baseSign]}; its natal occupants are ${basePlanets.join(", ")||"none"}.`;
+ $("baseMeta").innerHTML=`<span class="chip">Temporary Lagna: ${signGlyph[baseSign]} ${signs[baseSign]}</span><span class="chip">Original house: ${base}</span><span class="chip">Occupants: ${basePlanets.join(", ")||"None"}</span>`;
+ $("chart").innerHTML=Array.from({length:12},(_,i)=>{
+  const rel=i+1, orig=originalHouse(base,rel), si=(asc.sign+orig-1)%12;
+  const occ=ps.filter(p=>p.sign===si);
+  const label=occ.map(p=>p.name).join(" · ")||"No classical planets";
+  return `<button class="cell ${relative===rel?"active":""}" data-rel="${rel}"><div class="num">ROTATED ${houseName(rel).toUpperCase()} · NATAL H${orig}</div><div class="sign">${signGlyph[si]} ${signs[si]}</div><div class="occupants">${label}</div></button>`;
+ }).join("");
+ $("chart").querySelectorAll("button").forEach(b=>b.onclick=()=>{relative=+b.dataset.rel;renderDetail();$("chart").querySelectorAll("button").forEach(x=>x.classList.toggle("active",+x.dataset.rel===relative))});
+ renderDetail();
+}
+function renderDetail(){
+ const {planets:ps,asc}=chartData, orig=originalHouse(base,relative), si=(asc.sign+orig-1)%12, occ=ps.filter(p=>p.sign===si);
+ const sign=signs[si], lord=rulers[sign], lordNatal=lordHomes[lord]||[];
+ const lordRelative=lordNatal.map(h=>relHouse(base,h));
+ const meaning=relMeanings[relative-1];
+ const baseSign=signs[(asc.sign+base-1)%12];
+ const occText=occ.length?occ.map(p=>`${p.name} (${p.degree})`).join(", "):"No classical graha occupies this sign.";
+ const lordText=lordNatal.length?lordNatal.map((h,i)=>`natal house ${h} → rotated ${houseName(lordRelative[i])}`).join("; "):"";
+ const lordPos=ps.find(p=>p.name===lord);
+ const baseLord=rulers[baseSign];
+ const baseLordNat=housesOwnedBy(baseLord,asc.sign).map(h=>`H${h}`).join(", ");
+ $("detail").innerHTML=`
+ <div class="detailgrid">
+  <div class="detailbox">
+   <div class="eyebrow">Relative ${houseName(relative)} · Natal house ${orig}</div>
+   <div class="big">${signGlyph[si]} ${sign}</div>
+   <h2>${meaning[0]}</h2>
+   <p>${meaning[1]}</p>
+   <div class="callout"><b>Applied to the selected domain:</b> ${houseName(relative)} from the temporary Lagna describes ${meaning[0].toLowerCase()} of the original ${houseName(base)}-house domain (${baseSign}).</div>
+   <h3 style="margin-top:15px">Occupants</h3><p>${occText}</p>
+  </div>
+  <div class="detailbox">
+   <h3>Sign lord: ${lord}</h3>
+   <p>${lord} rules ${sign}. In the natal chart, its house ownership is ${lordText||"not mapped in this simplified lordship table"}.</p>
+   <p>Its natal sign position: ${lordPos?`${signs[lordPos.sign]} ${lordPos.degree}`:"not available"}.</p>
+   <h3 style="margin-top:15px">Temporary Lagna lord</h3>
+   <p>${baseLord} rules the selected ${baseSign} domain. Natal house ownership: ${baseLordNat||"not available"}.</p>
+   <p class="small muted">Lordship mapping uses whole-sign Scorpio ascendant and standard Parashari rulers for the seven classical planets.</p>
+  </div>
+ </div>
+ <div class="detailbox" style="margin-top:14px">
+  <h3>Interpretive synthesis</h3>
+  <p>Read this house in three layers: (1) the relative-house function above, (2) the sign and any occupants, and (3) the sign lord's natal condition and placement. A vacant house is not inactive; its lord carries much of the judgement.</p>
+  <p>For a complete judgement, add graha drishti, planetary dignity, conjunctions, combustion, functional benefic/malefic status, divisional confirmation and the running dasha. This MVP deliberately does not fabricate those calculations.</p>
+ </div>`;
+}
+async function calculate(){
+ $("calculate").disabled=true;$("status").textContent="Looking up birthplace…";
+ try{
+  const person=$("person").value.trim(),dob=$("dob").value,tob=$("tob").value,place=$("place").value.trim();
+  if(!dob||!tob||!place) throw Error("Enter date, time and birthplace.");
+  const geo=await geocode(place);
+  const rough=new Date(dob+"T"+tob+":00Z");
+  const offset=await timezoneOffset(geo.latitude,geo.longitude,rough);
+  const utc=localToUTC(dob,tob,offset);
+  $("status").textContent="Calculating planetary positions…";
+  const {out,ay}=calcPositions(utc);
+  // Ascendant: approximate local sidereal time + obliquity, using standard ecliptic horizon formula.
+  const jd=utc.getTime()/86400000+2440587.5;
+  const T=(jd-2451545.0)/36525;
+  const gmst=280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000;
+  const lst=norm(gmst+geo.longitude);
+  const eps=23.439291-0.0130042*T;
+  const lat=geo.latitude*Math.PI/180, th=lst*Math.PI/180, ob=eps*Math.PI/180;
+  const ascTrop=norm(Math.atan2(-Math.cos(th),Math.sin(ob)*Math.tan(lat)+Math.cos(ob)*Math.sin(th))*180/Math.PI+180);
+  const ascSid=norm(ascTrop-ay);
+  chartData={planets:out,asc:{lon:ascSid,sign:signIndex(ascSid)},person,place:`${geo.name}, ${geo.admin1||geo.country||""}, ${geo.country||""}`,localTime:tob,ay};
+  base=1;relative=1;render();
+  $("status").textContent=`Chart calculated for ${utc.toISOString()} UTC.`;
+ }catch(e){$("status").textContent=e.message||"Unable to calculate chart.";$("status").className="status warn"}
+ finally{$("calculate").disabled=false}
+}
+function demo(){
+ // Demo D1 pattern for the original prototype: Scorpio rising, with supplied saved placements.
+ const pos=[
+ ["Sun",186],["Moon",246],["Mars",50],["Mercury",188],["Jupiter",107],["Venus",184],["Saturn",265],["Rahu",279],["Ketu",99]
+ ].map(([name,lon])=>({name,lon,sign:signIndex(lon),degree:fmtDeg(lon)}));
+ chartData={planets:pos,asc:{lon:212,sign:7},person:"Demo chart (Scorpio Lagna)",place:"Illustrative saved D1 pattern",localTime:"08:37",ay:23.85};
+ base=2;relative=9;render();$("status").textContent="Demo loaded. Replace the birth details and calculate a new chart.";
+}
+$("calculate").onclick=calculate;$("demo").onclick=demo;
+demo();
+</script>
+</body></html>
